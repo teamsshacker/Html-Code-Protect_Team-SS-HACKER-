@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Protector Tool - Elite Edition</title>
+    <!-- PREVIOUS FONT & NEW, STYLISH FONT FOR DESCRIPTION -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Exo+2:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --dark-bg: #0b0f19;
+            --card-bg: rgba(12, 15, 25, 0.7);
+            --text-color: #fff;
+            --glow-color-primary: rgba(155, 89, 182, 0.5);
+            --glow-color-secondary: rgba(192, 57, 43, 0.5);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; margin: 0; padding: 20px;
+            position: relative; box-sizing: border-box;
+        }
+        
+        .background-dots {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -1;
+        }
+        .background-dots span {
+            position: absolute; border-radius: 50%;
+            animation: moveDots 10s linear infinite;
+        }
+        .background-dots span:nth-child(1) { top: 10%; left: 5%; width: 15px; height: 15px; background: rgba(231, 76, 60, 0.9); animation-delay: 0s; }
+        .background-dots span:nth-child(2) { top: 50%; left: 15%; width: 25px; height: 25px; background: rgba(52, 152, 219, 0.9); animation-delay: 1s; }
+        .background-dots span:nth-child(3) { top: 30%; left: 40%; width: 10px; height: 10px; background: rgba(231, 76, 60, 0.9); animation-delay: 2s; }
+        .background-dots span:nth-child(4) { top: 70%; left: 60%; width: 20px; height: 20px; background: rgba(52, 152, 219, 0.9); animation-delay: 3s; }
+        .background-dots span:nth-child(5) { top: 20%; left: 80%; width: 30px; height: 30px; background: rgba(231, 76, 60, 0.9); animation-delay: 4s; }
+        @keyframes moveDots {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            5% { opacity: 1; transform: translateY(90vh) scale(0.5); }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 20px;
+            backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            width: 100%; max-width: 900px; text-align: center; z-index: 1;
+        }
+
+        .header { margin-bottom: 30px; }
+        .animated-gradient-text {
+            font-weight: 700; text-transform: uppercase; margin: 0;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1, #5f27cd, #ff6b6b);
+            background-size: 250% 250%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: colorChange 8s ease infinite;
+        }
+        .header h1 { font-size: 2.5rem; }
+        .header h2 { font-size: 1.5rem; font-weight: 600; margin-top: 5px; }
+        @keyframes colorChange {
+            0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; }
+        }
+
+        .card { background-color: var(--card-bg); border-radius: 15px; padding: 30px; margin-bottom: 25px; }
+        .card h2 { font-size: 1.5rem; font-weight: 600; margin-top: 0; margin-bottom: 20px; color: #fff; border-left: 4px solid var(--primary-color); padding-left: 15px; text-align: left; }
+        
+        .upload-area {
+            border: 2px dashed #555; border-radius: 10px; padding: 30px 20px; text-align: center; cursor: pointer; transition: all 0.3s ease; margin-bottom: 20px;
+        }
+        .upload-area:hover { border-color: var(--primary-color); background-color: rgba(13, 17, 29, 0.8); }
+        .upload-area .icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 10px; }
+        
+        .animated-border {
+            position: relative; padding: 3px; border-radius: 10px;
+            background: linear-gradient(60deg, #f79533, #f37055, #ef4e7b, #a166ab, #5073b8, #1098ad, #07b39b, #6fba82);
+            background-size: 300% 300%; animation: animatedGradient 5s ease infinite;
+        }
+        @keyframes animatedGradient {
+            0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; }
+        }
+        textarea {
+            width: 100%; padding: 15px; margin: 0; border: none; outline: none; border-radius: 7px;
+            background-color: var(--dark-bg); color: #00ff7f; height: 200px; resize: vertical; box-sizing: border-box; font-family: monospace;
+        }
+        
+        .button-group, .output-actions { display: flex; justify-content: center; gap: 15px; margin-top: 25px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 8px; padding: 12px 25px;
+            font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-color); cursor: pointer; transition: all 0.3s ease; background-size: 200% auto;
+        }
+        .btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px -6px var(--glow-color-primary); }
+        .btn-primary { background-image: linear-gradient(to right, #8e44ad 0%, #c0392b 51%, #8e44ad 100%); }
+        .btn-primary:hover { background-position: right center; box-shadow: 0 8px 20px -6px var(--glow-color-primary); }
+        .btn-secondary { background-image: linear-gradient(to right, #c0392b 0%, #e74c3c 51%, #c0392b 100%); }
+        .btn-secondary:hover { background-position: right center; box-shadow: 0 8px 20px -6px var(--glow-color-secondary); }
+        .output-actions .btn { font-size: 0.9rem; padding: 10px 20px; }
+        .btn-copy { background-image: linear-gradient(to right, #1D976C 0%, #93F9B9 51%, #1D976C 100%); }
+        .btn-copy:hover { box-shadow: 0 8px 20px -6px rgba(29, 151, 108, 0.5); }
+        .btn-download { background-image: linear-gradient(to right, #2980b9 0%, #6DD5FA 51%, #2980b9 100%); }
+        .btn-download:hover { box-shadow: 0 8px 20px -6px rgba(41, 128, 185, 0.5); }
+        
+        /* --- TOOL DESCRIPTION (FINAL VERSION) --- */
+        .tool-description {
+            margin-top: 30px;
+            padding: 20px;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.8;
+            font-family: 'Exo 2', sans-serif; /* NEW FONT */
+        }
+        .tool-description p {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer {
+            margin-top: 20px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="background-dots">
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1 class="animated-gradient-text">HTML Code Protector</h1>
+        <h2 class="animated-gradient-text">TEAM SS HACKER</h2>
+    </div>
+
+    <div class="card">
+        <h2>INPUT</h2>
+        <div class="upload-area" id="upload-area">
+            <div class="icon">📁</div>
+            <p>UPLOAD CODE FILE</p>
+            <p class="support-text">Supports HTML with mixed CSS/JS</p>
+            <input type="file" id="file-input" style="display: none;" accept=".html,.htm,.txt">
+        </div>
+        <div class="animated-border">
+            <textarea id="code-input" placeholder="Or paste your complete working code here..."></textarea>
+        </div>
+        <div class="button-group">
+            <button class="btn btn-primary" id="encryptBtn">
+                <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"></path></svg>
+                Protect Code
+            </button>
+            <button class="btn btn-secondary" id="decryptBtn">
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"></path></svg>
+                Reveal Code
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>OUTPUT</h2>
+        <div class="animated-border">
+            <textarea id="code-output" readonly placeholder="Result will appear here..."></textarea>
+        </div>
+        <div class="output-actions">
+            <button class="btn btn-copy" id="copyBtn">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path></svg>
+                Copy
+            </button>
+            <button class="btn btn-download" id="downloadBtn">
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                Download
+            </button>
+        </div>
+    </div>
+
+    <div class="tool-description">
+        <p class="animated-gradient-text">
+            Unleash ultimate protection for your valuable front-end code.<br>
+            Our advanced obfuscation transforms your HTML, CSS, and JS.<br>
+            It creates a powerful, browser-executable script from your source.<br>
+            This script is completely unreadable, safeguarding your intellectual property.<br>
+            Deter code theft and block reverse-engineering attempts with ease.<br>
+            Simply upload or paste your code to generate the secure version instantly.<br>
+            Experience elite-level security, crafted by the experts at Team SS Hacker.
+        </p>
+    </div>
+</div>
+
+<div class="footer">
+    All rights reserved &copy;2025 Developed by TEAM SS HACKER
+</div>
+
+<script>
+    // CORE LOGIC (UNCHANGED)
+    function safeBtoa(str) { try { return btoa(unescape(encodeURIComponent(str))); } catch (e) { return null; } }
+    function safeAtob(b64) { try { return decodeURIComponent(escape(atob(b64))); } catch (e) { return null; } }
+    function protectCode(htmlCode) {
+        const encodedCode = safeBtoa(htmlCode);
+        if (encodedCode === null) return "Error: Could not protect the code. Invalid characters might be present.";
+        return `<!DOCTYPE html><html><head><title>Protected Content</title><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head><body><script>document.write(decodeURIComponent(escape(atob('${encodedCode}'))));<\/script><noscript>Error: JavaScript is required to view this page.</noscript></body></html>`;
+    }
+    function revealCode(protectedHtml) {
+        try {
+            const match = protectedHtml.match(/atob\('([^']*)'\)/);
+            if (match && match[1]) {
+                const decoded = safeAtob(match[1]);
+                return decoded !== null ? decoded : "Error: Could not reveal code. Invalid format.";
+            } else { return "Error: No protected content found in the provided code."; }
+        } catch (e) { return "Error while revealing code. Input might be incorrect. Details: " + e.message; }
+    }
+
+    // DOM Elements
+    const codeInput = document.getElementById('code-input'), codeOutput = document.getElementById('code-output');
+    const encryptBtn = document.getElementById('encryptBtn'), decryptBtn = document.getElementById('decryptBtn');
+    const copyBtn = document.getElementById('copyBtn'), uploadArea = document.getElementById('upload-area');
+    const fileInput = document.getElementById('file-input'), downloadBtn = document.getElementById('downloadBtn');
+
+    // Event Listeners
+    uploadArea.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (file) { const reader = new FileReader(); reader.onload = (e) => { codeInput.value = e.target.result; }; reader.readAsText(file); }
+    });
+    encryptBtn.addEventListener('click', () => {
+        const input = codeInput.value;
+        if (!input) { codeOutput.value = "Error: Please paste or upload your code first."; return; }
+        codeOutput.value = "Processing...";
+        setTimeout(() => { codeOutput.value = protectCode(input); }, 50);
+    });
+    decryptBtn.addEventListener('click', () => {
+        const input = codeInput.value;
+        if (!input) { codeOutput.value = "Error: Please paste the protected code in the input box to reveal."; return; }
+        codeOutput.value = "Revealing...";
+        setTimeout(() => { codeOutput.value = revealCode(input); }, 50);
+    });
+    copyBtn.addEventListener('click', () => {
+        if (!codeOutput.value || codeOutput.value.startsWith('Error:')) return;
+        codeOutput.select(); document.execCommand('copy'); alert('Output code copied to clipboard!');
+    });
+    downloadBtn.addEventListener('click', () => {
+        const code = codeOutput.value;
+        if (!code || code.startsWith('Error:')) { alert("Nothing to download."); return; }
+        const isProtected = code.includes("atob('");
+        const filename = isProtected ? 'protected_code.html' : 'revealed_code.html';
+        const element = document.createElement('a');
+        element.setAttribute('href', 'data:text/html;charset=utf-8,' + encodeURIComponent(code));
+        element.setAttribute('download', filename);
+        element.style.display = 'none'; document.body.appendChild(element); element.click(); document.body.removeChild(element);
+    });
+</script>
+
+</body>
+</html>
